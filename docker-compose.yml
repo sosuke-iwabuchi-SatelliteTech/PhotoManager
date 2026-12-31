@@ -1,0 +1,23 @@
+services:
+  photomanager:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    container_name: photomanager
+    restart: unless-stopped
+    ports:
+      - "${PORT:-80}:3000"
+    environment:
+      - NODE_ENV=production
+      - DATA_DIR=/data
+      - TZ=${TZ:-Asia/Tokyo}
+      - SESSION_SECRET=${SESSION_SECRET:-}
+      - COOKIE_SECURE=false
+    volumes:
+      - ${DATA_HOST_PATH:-./data}:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

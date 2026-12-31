@@ -1,0 +1,18 @@
+# Environment
+.env
+.env.local
+
+# Node / Next.js
+app/node_modules/
+app/.next/
+app/out/
+*.log
+
+# External HDD data (keep directory structure only)
+data/db/*
+data/media/*
+data/cache/*
+data/tmp/*
+data/trash/*
+data/logs/*
+!data/**/.gitkeep

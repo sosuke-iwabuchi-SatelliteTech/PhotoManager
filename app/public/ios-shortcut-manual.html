@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhotoManager — iOS ショートカット設定マニュアル</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --border: #dfe5ef;
+      --text: #1c2433;
+      --muted: #5c687d;
+      --accent: #2563eb;
+      --accent-soft: #eff4ff;
+      --success: #16a34a;
+      --success-soft: #eefbf3;
+      --warn: #b45309;
+      --warn-soft: #fff8eb;
+      --danger: #dc2626;
+      --code-bg: #121722;
+      --code-text: #e7edf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 36px 20px 32px;
+    }
+
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 24px 20px 60px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .note, .warn {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    .note {
+      background: var(--accent-soft);
+      border: 1px solid #cfe0ff;
+      color: #1e3a8a;
+    }
+
+    .warn {
+      background: var(--warn-soft);
+      border: 1px solid #fde2b2;
+      color: var(--warn);
+    }
+
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .step:first-of-type {
+      border-top: none;
+      padding-top: 6px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .action-tag {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #edf1f7;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 8px 0;
+      position: relative;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .copy-row code {
+      flex: 1;
+      padding: 7px 10px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    button.copy-btn {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.copy-btn:hover {
+      background: var(--accent-soft);
+      border-color: #bfd4ff;
+      color: var(--accent);
+    }
+
+    button.copy-btn.copied {
+      background: var(--success-soft);
+      border-color: #bbf7d0;
+      color: var(--success);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #f9fafc;
+    }
+
+    ul, ol {
+      margin: 6px 0 8px 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 16px; }
+      header h1 { font-size: 21px; }
+      .step { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>PhotoManager — iOS ショートカット設定マニュアル</h1>
+      <p>自宅Wi-Fi（LAN）経由で iPhone / iPad の写真を自動差分バックアップする手順ガイド</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 環境入力ヘルパー -->
+    <section class="card">
+      <h2><span class="badge">便利ツール</span> あなたの環境値を反映（ローカル動作のみ）</h2>
+      <p style="margin:0; font-size:13.5px; color:var(--muted);">
+        下に入力した値は、このページ内の URL やヘッダー例に即座に反映されます（外部へは送信されません）。
+      </p>
+      <div class="config-grid">
+        <div>
+          <label for="baseUrlInput">サーバー URL（末尾スラッシュなし）</label>
+          <input id="baseUrlInput" type="text" value="http://192.168.1.50" placeholder="http://192.168.1.50">
+        </div>
+        <div>
+          <label for="tokenInput">API トークン（設定画面で発行した値）</label>
+          <input id="tokenInput" type="text" value="pm_YOUR_TOKEN_HERE" placeholder="pm_xxxxxxxxxxxx">
+        </div>
+      </div>
+    </section>
+
+    <!-- 事前準備 -->
+    <section class="card">
+      <h2><span class="badge">STEP 0</span> 事前準備</h2>
+      <ol>
+        <li>PC で PhotoManager を起動します（Windows: <code>.\start.ps1</code> / Mac・Linux: <code>sh ./start.sh</code>）。</li>
+        <li>表示された URL（例: <code class="dyn-base">http://192.168.1.50</code>）を iPhone の Safari で開き、ログインします。</li>
+        <li>右上の「<strong>設定・トークン</strong>」画面で、iPhone 用の端末名（例: <code>iPhone 15 Pro</code>）を入力し、「<strong>トークン発行</strong>」を押します。</li>
+        <li>表示されたトークン（<code>pm_...</code>）をコピーしておきます（<strong>1回のみ表示</strong>）。</li>
+      </ol>
+
+      <h3>接続テスト（最初に必ず確認）</h3>
+      <p style="margin:4px 0 8px; font-size:14px;">iPhone の Safari で以下の URL を開いてください。</p>
+      <div class="copy-row">
+        <code id="healthUrl">http://192.168.1.50/api/v1/health</code>
+        <button class="copy-btn" data-copy="healthUrl">コピー</button>
+      </div>
+      <div class="note">
+        <code>{"status":"ok","storage_ready":true,...}</code> が表示されれば iPhone → PC の通信準備は完了です。
+      </div>
+    </section>
+
+    <!-- ショートカット作成手順 -->
+    <section class="card">
+      <h2><span class="badge">メイン</span> iOS ショートカットの作成手順（差分バックアップ）</h2>
+      <p style="margin:0 0 8px; font-size:14px; color:var(--muted);">
+        iPhone の「<strong>ショートカット</strong>」アプリを開き、右上の「<strong>＋</strong>」で新規ショートカットを作成します。名前は例として「<code>写真バックアップ</code>」とします。
+      </p>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">サーバー URL とトークンを設定する</div>
+          <p style="margin:0 0 6px; font-size:14px;">
+            <span class="action-tag">テキスト</span> を追加して、以下を入力 → <span class="action-tag">変数を設定</span> で名前を <code>BASE_URL</code> にします。
+          </p>
+          <div class="copy-row">
+            <code id="cfgBase">http://192.168.1.50</code>
+            <button class="copy-btn" data-copy="cfgBase">コピー</button>
+          </div>
+          <p style="margin:10px 0 6px; font-size:14px;">
+            もう一つ <span class="action-tag">テキスト</span> を追加して、トークンを入力 → <span class="action-tag">変数を設定</span> で名前を <code>API_TOKEN</code> にします。
+          </p>
+          <div class="copy-row">
+            <code id="cfgAuth">Bearer pm_YOUR_TOKEN_HERE</code>
+            <button class="copy-btn" data-copy="cfgAuth">コピー</button>
+          </div>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">
+            ※ <code>Authorization</code> ヘッダーにそのまま入れる場合は、先頭に <code>Bearer </code>（半角スペースあり）を付けた値を変数 <code>AUTH_HEADER</code> にしておくと入力が楽です。
+          </p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">サーバーから最終撮影日時を取得する</div>
+          <p style="margin:0 0 6px; font-size:14px;">
+            <span class="action-tag">URLの内容を取得</span> を追加し、以下のように設定します。
+          </p>
+          <table>
+            <tr><th style="width:140px;">項目</th><th>設定値</th></tr>
+            <tr><td>URL</td><td><code id="syncUrl">http://192.168.1.50/api/v1/sync/status</code> <button class="copy-btn" style="margin-left:6px;" data-copy="syncUrl">コピー</button></td></tr>
+            <tr><td>方法</td><td><code>GET</code></td></tr>
+            <tr><td>ヘッダ</td><td>キー: <code>Authorization</code> ／ 値: <code>AUTH_HEADER</code>（例: <code class="dyn-auth">Bearer pm_YOUR_TOKEN_HERE</code>）</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title"><code>latest_captured_at</code> を取り出す（初回対策つき）</div>
+          <ol style="font-size:14px;">
+            <li><span class="action-tag">辞書の値を取得</span> を追加 → 辞書:「<strong>URLの内容</strong>」、キー: <code>media_summary</code></li>
+            <li>もう一つ <span class="action-tag">辞書の値を取得</span> を追加 → 辞書:「<strong>辞書の値</strong>」、キー: <code>latest_captured_at_sec</code>（ミリ秒なしの ISO 形式。旧APIの場合は <code>latest_captured_at</code>）</li>
+            <li><span class="action-tag">変数を設定</span> で <code>LAST_DATE</code> に保存します。</li>
+            <li><span class="action-tag">IF文</span> を追加：「<code>LAST_DATE</code> が <strong>何の値もない</strong>」場合、内側に <span class="action-tag">テキスト</span> <code>2000-01-01T00:00:00Z</code> → <span class="action-tag">変数を設定</span> <code>LAST_DATE</code> を入れます。</li>
+            <li><span class="action-tag">テキストから日付を取得</span>（または <span class="action-tag">日付</span> アクション）を追加し、<code>LAST_DATE</code> を<strong>日付型</strong>へ変換してステップ 4 の「写真を検索」に渡します。</li>
+          </ol>
+          <div class="note">
+            初回バックアップ時（サーバーが 0 件のとき）は <code>latest_captured_at</code> が <code>null</code> になるため、上の IF 文で十分古い日付を入れておきます。<br>
+            また、iOS ショートカットの「写真を検索」は<strong>テキストのまま</strong>や<strong>ミリ秒付き（<code>.000Z</code>）</strong>の日時文字列を渡すと正しく解釈できず同じ写真を再取得することがあるため、<code>latest_captured_at_sec</code> を使い日付型へ変換してください。
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">未送信の写真を古い順に検索する</div>
+          <p style="margin:0 0 6px; font-size:14px;">
+            <span class="action-tag">写真を検索</span> を追加し、以下のように設定します。
+          </p>
+          <table>
+            <tr><th style="width:140px;">項目</th><th>設定値</th></tr>
+            <tr><td>フィルタを追加</td><td><strong>撮影日</strong> が <code>LAST_DATE</code>（または日付変換後）<strong>より後</strong></td></tr>
+            <tr><td>並び替え順序</td><td><strong>撮影日</strong> ／ 順序: <strong>古い順</strong></td></tr>
+            <tr><td>制限</td><td><strong>ON</strong>（例: <strong>50 項目</strong>）</td></tr>
+          </table>
+          <div class="warn">
+            <strong>おすすめ上限: 30〜50 項目</strong><br>
+            1回で数百枚を送ろうとすると iOS 側のメモリ制限やタイムアウトで途中停止しやすくなります。古い順に 50 件ずつ送れば、再実行するたびに続きから安全に進みます。
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">1ファイルずつアップロードする</div>
+          <p style="margin:0 0 6px; font-size:14px;">
+            <span class="action-tag">各項目を繰り返す</span>（対象: 「写真」）を追加し、繰り返しの中に以下を入れます。
+          </p>
+          <ol style="font-size:14px;">
+            <li>
+              <span class="action-tag">日付をフォーマット</span>（撮影日用）<br>
+              対象: <code>繰り返し項目</code> → 種類をタップしてプロパティを「<strong>撮影日</strong>」に変更<br>
+              日付フォーマット: <strong>ISO 8601</strong>（時刻を含む、タイムゾーン付き）<br>
+              <span style="font-size:12.5px; color:var(--muted);">※ カスタム書式 <code>yyyy-MM-dd'T'HH:mm:ss'Z'</code> を使うと、日本時間（JST）の末尾に <code>Z</code>（UTC）が付いてしまい 9 時間ずれるため使わないでください。</span>
+            </li>
+            <li>
+              <span class="action-tag">URLの内容を取得</span> を追加し、以下のように設定：
+              <table>
+                <tr><th style="width:140px;">項目</th><th>設定値</th></tr>
+                <tr><td>URL</td><td><code id="uploadUrl">http://192.168.1.50/api/v1/upload</code> <button class="copy-btn" style="margin-left:6px;" data-copy="uploadUrl">コピー</button></td></tr>
+                <tr><td>方法</td><td><code>POST</code></td></tr>
+                <tr><td>ヘッダ</td><td>キー: <code>Authorization</code> ／ 値: <code>AUTH_HEADER</code></td></tr>
+                <tr><td>本文の要求</td><td><strong>フォーム</strong></td></tr>
+                <tr><td>フォーム: <code>file</code></td><td>種類: <strong>ファイル</strong> ／ 値: <code>繰り返し項目</code></td></tr>
+                <tr><td>フォーム: <code>captured_at</code></td><td>種類: <strong>テキスト</strong> ／ 値: フォーマットした日付</td></tr>
+                <tr><td>フォーム: <code>client_filename</code></td><td>種類: <strong>テキスト</strong> ／ 値: <code>繰り返し項目</code> のプロパティ「<strong>名前</strong>」</td></tr>
+                <tr><td>フォーム: <code>sync_cursor</code></td><td>種類: <strong>テキスト</strong> ／ 値: フォーマットした日付</td></tr>
+              </table>
+            </li>
+          </ol>
+
+          <div class="note">
+            <strong>Live Photos について（静止画のみ保存する方針）:</strong><br>
+            通常の「写真を検索」→ <code>file</code> 送信では、iOS 側で静止画（HEIC / JPEG）として渡されるため動画部分（MOV）は送られません。もし環境によって動画部分が混ざる場合は、<span class="action-tag">イメージを変換</span> アクションで JPEG/HEIF へ変換してから <code>file</code> に渡すか、「写真を検索」のフィルタで <strong>メディアの種類が「ビデオ」以外</strong> と分けて運用してください。
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">完了通知を表示する</div>
+          <p style="margin:0; font-size:14px;">
+            「繰り返しの終了」の下に <span class="action-tag">通知を表示</span> を追加し、<code>PhotoManager バックアップ完了</code> などのメッセージを設定します。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 過去分バックフィルのコツ -->
+    <section class="card">
+      <h2><span class="badge">応用</span> 過去分をまとめて送るときのコツ</h2>
+      <ul>
+        <li><strong>重複は自動でスキップされます。</strong> サーバー側で SHA-256 ハッシュを比較しているため、誤って同じ写真を再送信しても二重保存されません（<code>result: "duplicate"</code> が返ります）。</li>
+        <li><strong>年・月ごとの期間指定も便利です。</strong> 初回に過去分が数千枚ある場合は、ステップ 4 の「写真を検索」で「撮影日が <code>2024/01/01</code> 〜 <code>2024/12/31</code>」のように絞って実行すると状況が把握しやすくなります。</li>
+        <li><strong>動画ファイルが大きい場合:</strong> 複数まとめて送ると時間がかかるため、動画だけ別ショートカットで「制限: 3〜5 件」にして送るのが安定します。</li>
+      </ul>
+    </section>
+
+    <!-- API 早見表 -->
+    <section class="card">
+      <h2><span class="badge">参考</span> API エンドポイント早見表</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>メソッド</th>
+            <th>パス</th>
+            <th>認証</th>
+            <th>用途</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/v1/health</code></td>
+            <td>不要</td>
+            <td>サーバー稼働・HDD 読み書き確認</td>
+          </tr>
+          <tr>
+            <td><code>GET</code></td>
+            <td><code>/api/v1/sync/status</code></td>
+            <td>Bearer トークン</td>
+            <td>最終撮影日時・最古撮影日時・進捗カーソル取得</td>
+          </tr>
+          <tr>
+            <td><code>POST</code></td>
+            <td><code>/api/v1/upload</code></td>
+            <td>Bearer トークン</td>
+            <td>写真・動画の 1 ファイルアップロード（<code>created</code> / <code>duplicate</code>）</td>
+          </tr>
+        </tbody>
+      </table>
+      <h3>レスポンス例（<code>POST /api/v1/upload</code>）</h3>
+      <pre><code>{
+  "status": "ok",
+  "result": "created", // 既に保存済みの場合は "duplicate"
+  "media": {
+    "id": "m_...",
+    "relative_path": "media/u_.../2026/12/IMG_1234.HEIC",
+    "captured_at": "2026-12-30T19:42:11.000Z"
+  }
+}</code></pre>
+    </section>
+
+    <!-- トラブルシューティング -->
+    <section class="card">
+      <h2><span class="badge">Q&amp;A</span> うまくいかないとき</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:220px;">症状</th>
+            <th>確認ポイント</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>接続できない / タイムアウト</td>
+            <td>
+              iPhone と PC が同じ Wi-Fi に接続されているか確認してください。<br>
+              Windows の場合、<strong>ファイアウォールで TCP 80 番</strong>（または <code>.env</code> の <code>PORT</code>）の受信許可が必要です。
+            </td>
+          </tr>
+          <tr>
+            <td><code>401 INVALID_TOKEN</code> が返る</td>
+            <td>
+              <code>Authorization</code> ヘッダーの値が <code>Bearer pm_...</code> になっているか確認してください（<code>Bearer</code> の後ろに半角スペースが必要）。トークンを失効させた場合は再発行してください。
+            </td>
+          </tr>
+          <tr>
+            <td><code>400 MISSING_FILE</code> が返る</td>
+            <td>
+              「本文の要求」が <strong>フォーム</strong> になっているか、キー名が小文字の <code>file</code> になっているか、種類が「ファイル」になっているか確認してください。
+            </td>
+          </tr>
+          <tr>
+            <td>途中でショートカットが止まる</td>
+            <td>
+              「写真を検索」の制限件数を <strong>20〜30 件</strong> に下げて再実行してください。すでに保存済みの写真は自動スキップされます。
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      PhotoManager — iOS Shortcut Manual
+    </footer>
+  </main>
+
+  <script>
+    const baseInput = document.getElementById("baseUrlInput");
+    const tokenInput = document.getElementById("tokenInput");
+
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      baseInput.value = window.location.origin;
+    }
+
+    function updateDynamicValues() {
+      const base = (baseInput.value.trim() || "http://192.168.1.50").replace(/\/+$/, "");
+      const token = tokenInput.value.trim() || "pm_YOUR_TOKEN_HERE";
+      const auth = "Bearer " + token;
+
+      document.getElementById("healthUrl").textContent = base + "/api/v1/health";
+      document.getElementById("syncUrl").textContent = base + "/api/v1/sync/status";
+      document.getElementById("uploadUrl").textContent = base + "/api/v1/upload";
+      document.getElementById("cfgBase").textContent = base;
+      document.getElementById("cfgAuth").textContent = auth;
+
+      document.querySelectorAll(".dyn-base").forEach((el) => (el.textContent = base));
+      document.querySelectorAll(".dyn-auth").forEach((el) => (el.textContent = auth));
+    }
+
+    baseInput.addEventListener("input", updateDynamicValues);
+    tokenInput.addEventListener("input", updateDynamicValues);
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const targetId = btn.getAttribute("data-copy");
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const text = el.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = "コピー済み";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = original;
+            btn.classList.remove("copied");
+          }, 1500);
+        } catch {
+          // fallback selection
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      });
+    });
+
+    updateDynamicValues();
+  </script>
+</body>
+</html>
